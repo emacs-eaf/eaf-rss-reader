@@ -6,14 +6,14 @@
     :style="{'border-color':lineColor, 'background':backgroundColor}">
       <div
         class="article-item eaf-rss-reader-article-item"
-        v-for="article in infolist"
+        v-for="article in currentFeedArticleList"
         @click="changeCurrentArticleByIndex(article.index), markArticleAsRead()"
         :style="{
           'background':itemBackgroundColor(article),
           'color':itemForegroundColor(article),
           'border-color':lineColor
           }"
-        :key="article.article_index">
+        :key="article.index">
         <div class="article-title">
           {{ article.title }}
         </div>
@@ -45,7 +45,6 @@
    name: 'ArticlesList',
    data () {
      return {
-       num: 0,
        backgroundColor:"",
        foregroundColor:"",
        selectColor: "",
@@ -57,7 +56,7 @@
      pyobject: Object,
    },
    computed: {
-     ...mapGetters(['currentFeedArticleList', 'infolist']),
+     ...mapGetters(['currentFeedArticleList']),
      ...mapState([
        'currentFeedIndex',
        'currentArticleIndex',
@@ -94,30 +93,25 @@
          return this.foregroundColor;
        }
      },
-     keepSelectVisible() {
-       this.$refs.articlelist.children[this.currentArticleIndex].scrollIntoViewIfNeeded(false);
-     },
      selectArticleByIndex(index) {
-       var len = this.infolist.length;
-       if (index >= len) {
-         this.changeCurrentArticleByIndex(len - 1)
-       } else if (index <= 0) {
-         this.changeCurrentArticleByIndex(0)
-       } else {
-         this.changeCurrentArticleByIndex(index)
-       }
-       this.keepSelectVisible();
+       this.changeCurrentArticleByIndex(Math.max(index, 0));
+       this.$nextTick(() => {
+         this.$refs.articlelist.children[this.currentArticleIndex]?.scrollIntoViewIfNeeded(false);
+       });
      },
      changeCurrentArticleByIndex(article_index) {
        this.$store.commit('changeCurrentArticleIndex', article_index);
      },
      markArticleAsRead() {
+       const article = this.currentFeedArticleList[this.currentArticleIndex];
+       if (!article || !this.pyobject) return;
        this.$store.commit('markArticleAsRead');
        this.pyobject.mark_article_as_read(this.currentFeedIndex,
                                           this.currentArticleIndex,
-                                          this.$store.state.feedsList[this.currentFeedIndex].feed_article_list[this.currentArticleIndex].link);
+                                          article.link);
      },
      markFeedAsRead() {
+       if (this.currentFeedIndex === -1 || !this.pyobject) return;
        this.$store.commit('markFeedAsRead');
        this.pyobject.mark_feed_as_read();
      },
@@ -206,7 +200,7 @@
    display: inline;
  }
 
- .article-short-description ::v-deep * {
+ .article-short-description :deep(*) {
    font-size: 14px;
    font-weight: normal;
    padding: 0;
@@ -214,15 +208,15 @@
    width: 98%;
  }
 
- .article-short-description ::v-deep a {
+ .article-short-description :deep(a) {
    color: inherit;
  }
 
- .article-short-description ::v-deep ul {
+ .article-short-description :deep(ul) {
    padding-left: 12px;
  }
 
- .article-short-description ::v-deep img {
+ .article-short-description :deep(img) {
    display: none;
  }
 

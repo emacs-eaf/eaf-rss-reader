@@ -49,3 +49,10 @@ RSS Reader application for the [Emacs Application Framework](https://github.com/
 | `f` | open_link |
 | `<f12>` | open_devtools |
 
+
+### Frontend development
+
+Use Node.js 24 LTS with npm. Run `npm ci`, `npm test`, `npm run lint` and
+`npm run build`. EAF loads `dist/index.html` from disk, rewrites asset paths
+and provides the Qt WebChannel. The Vite build emits a deferred classic
+script so the reader can start without an HTTP server.

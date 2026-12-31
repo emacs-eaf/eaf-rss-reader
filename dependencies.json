@@ -1,25 +1,16 @@
 {
-  "pacman": [
-    "python-pyquery"
-  ],
-  "emerge": [
-    "dev-python/pyquery"
-  ],
-  "apt": [
-    "python3-pyquery"
-  ],
   "pip": {
     "linux": [
-      "pyquery",
-      "feedparser"
+      "feedparser",
+      "lxml"
     ],
     "win32": [
-      "pyquery",
-      "feedparser"
+      "feedparser",
+      "lxml"
     ],
     "darwin": [
-      "pyquery",
-      "feedparser"
+      "feedparser",
+      "lxml"
     ]
   },
   "vue_install": true

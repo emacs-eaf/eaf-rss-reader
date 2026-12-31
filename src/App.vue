@@ -1,14 +1,12 @@
 <template>
-  <div id="app">
-    <Main></Main>
-  </div>
+  <ReaderMain />
 </template>
 
 <script>
- import Main from "@/components/Main.vue"
- export default ({
+ import ReaderMain from "./components/Main.vue"
+ export default {
    components: {
-     Main
+     ReaderMain
    },
    mounted() {
      window.addFeedsListFiles = this.addFeedsListFiles;
@@ -25,7 +23,7 @@
      },
    }
 
- })
+ }
 </script>
 
 

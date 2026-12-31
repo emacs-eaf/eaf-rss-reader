@@ -7,7 +7,6 @@
         Press A to add feed url.
       </div>
       <div
-        v-else
         class="feed eaf-rss-reader-feed-item"
         v-for="feed in $store.state.feedsList"
         :key="feed.feed_index"
@@ -38,7 +37,7 @@
 <script>
  import { mapState } from 'vuex';
 
- export default ({
+ export default {
    name: 'FeedsList',
    data() {
      return {
@@ -87,19 +86,11 @@
          return this.foregroundColor;
        }
      },
-     keepSelectVisible() {
-       this.$refs.feedlist.children[this.currentFeedIndex].scrollIntoViewIfNeeded(false);
-     },
      selectFeedByIndex(index) {
-       var len = this.$store.state.feedsList.length;
-       if (index >= len) {
-         this.changeCurrentFeedByIndex(len - 1)
-       } else if (index <= 0) {
-         this.changeCurrentFeedByIndex(0)
-       } else {
-         this.changeCurrentFeedByIndex(index)
-       }
-       this.keepSelectVisible();
+       this.changeCurrentFeedByIndex(Math.max(index, 0));
+       this.$nextTick(() => {
+         this.$refs.feedlist.children[this.currentFeedIndex]?.scrollIntoViewIfNeeded(false);
+       });
      },
      cleanArticle() {
        this.$store.commit('changeCurrentArticleIndex', -1);
@@ -108,7 +99,7 @@
        return this.$store.state.feedsList[index].feed_article_list.filter(x => !x.isRead).length;
      }
    }
- })
+ }
 </script>
 
 <style scoped>
